@@ -1,6 +1,6 @@
 # ADMIRE
 
-<h1 align="center">Adaptive Milestone Reward for GUI Agents</h1>
+<h1 align="center">Adaptive Milestone Rewards for GUI Agents</h1>
 
 <p align="center">
   <img src="framework.jpg" alt="ADMIRE Framework" width="100%">
@@ -12,6 +12,10 @@
 
 ADMIRE is a reinforcement learning framework that uses **adaptive milestone rewards** to train GUI agents. It automatically generates task milestones from successful trajectories and provides dense rewards to guide agent learning.
 
+## 📢 News
+
+- **[2026.12]** 🎉 Our paper **Adaptive Milestone Rewards for GUI Agents** has been accepted at **AAAI 2027**! The [extended version](ADMIRE_Extended.pdf), including additional experiments, analyses, and implementation details, is now available.
+
 ## Installation
 
 ### Requirements
@@ -19,7 +23,7 @@ ADMIRE is a reinforcement learning framework that uses **adaptive milestone rewa
 - Python 3.11
 - PyTorch 2.2.0
 - CUDA 12.6
-- 8× A800(A100) GPUs (recommended)
+- 8× A800 (A100) GPUs (recommended)
 
 ### Setup
 
@@ -32,7 +36,7 @@ conda activate admire
 pip install torch==2.2.0 torchvision==0.17.0 torchaudio==2.2.0 --index-url https://download.pytorch.org/whl/cu126
 
 # Clone repository
-git clone https://github.com/your-repo/ADMIRE.git
+git clone https://github.com/MadeAgents/ADMIRE.git
 cd ADMIRE
 
 # Install verl
@@ -56,7 +60,7 @@ swanlab login -k "your-api-key"
 
 ### Android Environment
 
-Follow [AndroidWorld setup guide](3rdparty/android_world/README.md) to configure the Android emulator.
+Follow the [AndroidWorld setup guide](3rdparty/android_world/README.md) to configure the Android emulator.
 
 ## Quick Start
 
@@ -83,7 +87,7 @@ python src/hammer_server/gradio_web_server.py \
 bash run_hrpo_stepwise.sh
 ```
 
-Or with custom config:
+Or run training with a custom configuration.
 
 ```bash
 export HYDRA_FULL_ERROR=1
@@ -110,18 +114,19 @@ ADMIRE/
 ├── 3rdparty/
 │   ├── verl/                      # RL training framework
 │   └── android_world/             # Android environment
-└── notebooks/
-    └── visualize_step.ipynb       # Trajectory visualization
+├── notebooks/
+│   └── visualize_step.ipynb       # Trajectory visualization
+└── ADMIRE_Extended.pdf            # Extended version of the AAAI 2027 paper
 ```
 
 ## Configuration
 
-Key parameters in `scripts/config_stepwise_32.yaml`:
+Key parameters are defined in `scripts/config_stepwise_32.yaml`.
 
 ```yaml
 # Environment
 env:
-  src: [" "]                       
+  src: [" "]
   max_envs: [16]
   max_steps: 30
 
@@ -151,11 +156,11 @@ process_reward:
 
 ## Reward Components
 
-The total reward is computed as:
+The total reward is computed as
 
 $$\mathcal{R}_{total} = \mathcal{R}_{outcome} + \eta \cdot \mathcal{R}_{format} + \lambda(t) \cdot \mathcal{R}_{mil}$$
 
-Configure via:
+The reward components can be configured as follows.
 
 ```yaml
 milestone_reward:
@@ -177,5 +182,3 @@ Apache License 2.0. See [LICENSE](LICENSE).
 - [verl](https://github.com/volcengine/verl) - ByteDance Seed Team
 - [AndroidWorld](https://github.com/google-research/android_world) - Google Research
 - [Qwen2.5-VL](https://github.com/QwenLM/Qwen2.5-VL) - Alibaba
-
-
